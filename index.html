@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UE5 地编、关卡设计、动画与视效个人作品集" />
+  <title>[你的姓名] | UE5地编 & 视效设计师</title>
+  <!-- Tailwind CSS v3 CDN：双击打开时需联网加载；其余页面逻辑均为本地原生代码 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { accent: '#0EA5E9', ink: '#080b12' }, boxShadow: { glow: '0 18px 55px rgba(14,165,233,.16)' } } } };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background:#080b12; color:#e7edf5; font-family: Inter, "Microsoft YaHei", system-ui, sans-serif; overflow-x:hidden; }
+    .grid-bg { background-image: linear-gradient(rgba(14,165,233,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,.05) 1px,transparent 1px); background-size:50px 50px; }
+    .glass { background:rgba(15,23,42,.6); border:1px solid rgba(148,163,184,.15); backdrop-filter:blur(14px); }
+    .nav-solid { background:rgba(8,11,18,.86); border-color:rgba(148,163,184,.16); backdrop-filter:blur(16px); }
+    .particle { position:absolute; width:3px; height:3px; border-radius:50%; background:#38bdf8; opacity:.45; animation: drift 8s ease-in-out infinite; }
+    @keyframes drift { 50% { transform:translate(28px,-45px); opacity:.9; } }
+    .reveal { opacity:0; transform:translateY(25px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    .work-card { transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+    .work-card:hover { transform:translateY(-7px); border-color:rgba(14,165,233,.65); box-shadow:0 18px 45px rgba(0,0,0,.32); }
+    .work-card:hover .cover { transform:scale(1.07); }
+    .work-card:hover .card-hover { opacity:1; }
+    .cover { transition:transform .55s ease; }
+    .card-hover { opacity:0; transition:opacity .3s ease; background:linear-gradient(180deg,transparent 20%,rgba(3,7,18,.94)); }
+    .modal-open { overflow:hidden; }
+    #modal { transition:opacity .25s ease, visibility .25s ease; }
+    #modal.active { opacity:1; visibility:visible; }
+    #modal .modal-panel { transform:translateY(20px) scale(.98); transition:transform .3s ease; }
+    #modal.active .modal-panel { transform:none; }
+    .progress > span { width:0; transition:width 1.1s cubic-bezier(.2,.8,.2,1); }
+    .progress.visible > span { width:var(--progress); }
+  </style>
+</head>
+<body>
+  <!-- 固定导航栏：请替换“你的姓名”和导航文字（如有需要） -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-40 border-b border-transparent transition-all duration-300">
+    <nav class="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <a href="#home" class="font-semibold tracking-wide text-white"><span class="text-accent">[</span>你的姓名<span class="text-accent">]</span></a>
+      <div class="hidden items-center gap-7 text-sm text-slate-300 md:flex">
+        <a class="hover:text-sky-400" href="#home">首页</a><a class="hover:text-sky-400" href="#works">作品展示</a><a class="hover:text-sky-400" href="#about">关于我</a><a class="hover:text-sky-400" href="#skills">专业技能</a><a class="hover:text-sky-400" href="#contact">联系方式</a>
+      </div>
+      <button id="menuBtn" class="rounded-lg border border-slate-700 p-2 text-slate-200 md:hidden" aria-label="打开菜单" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </nav>
+    <div id="mobileMenu" class="max-h-0 overflow-hidden border-slate-800 bg-[#080b12]/95 opacity-0 transition-all duration-300 md:hidden">
+      <div class="flex flex-col px-5 pb-5 text-sm text-slate-300"><a class="border-b border-slate-800 py-3" href="#home">首页</a><a class="border-b border-slate-800 py-3" href="#works">作品展示</a><a class="border-b border-slate-800 py-3" href="#about">关于我</a><a class="border-b border-slate-800 py-3" href="#skills">专业技能</a><a class="py-3" href="#contact">联系方式</a></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero：首页主视觉。可替换姓名、文案、简历链接 -->
+    <section id="home" class="grid-bg relative flex min-h-screen items-center overflow-hidden px-5 pt-16">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_35%,rgba(14,165,233,.2),transparent_42%),radial-gradient(ellipse_at_25%_70%,rgba(30,41,59,.8),transparent_42%)]"></div>
+      <i class="particle left-[15%] top-[28%]"></i><i class="particle left-[75%] top-[24%]" style="animation-delay:1s"></i><i class="particle left-[63%] top-[76%]" style="animation-delay:3s"></i><i class="particle left-[30%] top-[78%]" style="animation-delay:5s"></i>
+      <div class="relative mx-auto w-full max-w-7xl py-28 lg:px-8">
+        <p class="mb-5 text-sm font-medium tracking-[.24em] text-sky-400">PORTFOLIO · REAL-TIME CREATOR</p>
+        <h1 class="max-w-4xl text-4xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">[你的姓名] <span class="text-sky-400">|</span><br />UE5地编 & 视效设计师</h1>
+        <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-300">专注关卡环境设计 / 角色动画 / 实时特效 / 影视后期视效</p>
+        <p class="mt-3 max-w-xl text-sm leading-7 text-slate-500">[个人 Slogan 占位] 以叙事、技术与审美构建令人沉浸的实时视觉体验。</p>
+        <div class="mt-10 flex flex-wrap gap-4"><a href="#works" class="rounded-lg bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-sky-400">查看作品集</a><a href="[替换为你的简历PDF链接]" class="glass rounded-lg px-6 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">下载简历 ↗</a></div>
+      </div>
+    </section>
+
+    <!-- 关于我：头像建议尺寸 600×600px -->
+    <section id="about" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+      <div class="reveal grid items-center gap-12 md:grid-cols-[.75fr_1.25fr]">
+        <div class="mx-auto flex aspect-square w-64 items-center justify-center rounded-full border border-sky-400/30 bg-gradient-to-br from-slate-700 to-slate-950 p-2 shadow-glow"><div class="flex h-full w-full items-center justify-center rounded-full border border-dashed border-slate-500 text-center text-xs leading-6 text-slate-400">头像占位图<br/>建议替换为 600 × 600px<br/>个人照片 / 角色形象</div></div>
+        <div><p class="mb-3 text-sm font-medium tracking-widest text-sky-400">ABOUT ME</p><h2 class="text-3xl font-bold text-white">从概念到沉浸式画面</h2><p class="mt-6 leading-8 text-slate-400">[个人简介占位] 拥有 X 年游戏与影视视觉内容制作经验，专注于 UE5 场景搭建、关卡视觉设计和实时渲染流程。擅长在创意目标与性能规范之间找到平衡，并参与过 [核心项目名称] 等项目的完整制作。</p><div class="mt-7 flex flex-wrap gap-2" id="focusTags"></div></div>
+      </div>
+    </section>
+
+    <!-- 核心作品展示：在下方 JavaScript 的 works 数据中替换封面、文字和详情 -->
+    <section id="works" class="grid-bg border-y border-slate-800/80 bg-slate-950/50 px-5 py-24 lg:px-8"><div class="mx-auto max-w-7xl">
+      <div class="reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="text-sm font-medium tracking-widest text-sky-400">SELECTED WORKS</p><h2 class="mt-3 text-3xl font-bold text-white">作品展示</h2><p class="mt-3 text-sm text-slate-500">点击作品卡片查看完整项目信息</p></div><div id="tabs" class="flex max-w-full gap-2 overflow-x-auto pb-1"></div></div>
+      <div id="workGrid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    </div></section>
+
+    <!-- 专业技能：进度值可在 HTML 中调整 --progress -->
+    <section id="skills" class="mx-auto max-w-7xl px-5 py-24 lg:px-8"><div class="reveal"><p class="text-sm font-medium tracking-widest text-sky-400">CAPABILITIES</p><h2 class="mt-3 text-3xl font-bold text-white">专业技能</h2>
+      <div class="mt-10 grid gap-12 lg:grid-cols-2"><div><h3 class="mb-6 text-lg font-semibold">常用软件</h3><div id="software" class="space-y-5"></div></div><div><h3 class="mb-6 text-lg font-semibold">专业能力</h3><div id="abilityTags" class="flex flex-wrap gap-3"></div><div class="glass mt-10 rounded-xl p-6"><p class="text-sm font-medium text-sky-400">工作方法</p><p class="mt-3 text-sm leading-7 text-slate-400">从前期视觉参考、场景灰盒到最终灯光与性能优化，保持跨部门沟通，确保画面质量和可落地性。</p></div></div></div>
+    </div></section>
+
+    <!-- 项目经历：替换公司、时间、岗位与内容 -->
+    <section id="experience" class="border-y border-slate-800 bg-slate-950/60 px-5 py-24 lg:px-8"><div class="mx-auto max-w-4xl reveal"><p class="text-sm font-medium tracking-widest text-sky-400">EXPERIENCE</p><h2 class="mt-3 text-3xl font-bold text-white">项目经历</h2><div id="timeline" class="mt-10 border-l border-sky-500/40 pl-7"></div></div></section>
+
+    <!-- 联系方式：链接和邮件均为占位，表单仅作展示 -->
+    <section id="contact" class="mx-auto max-w-7xl px-5 py-24 lg:px-8"><div class="reveal grid gap-12 lg:grid-cols-2"><div><p class="text-sm font-medium tracking-widest text-sky-400">GET IN TOUCH</p><h2 class="mt-3 text-3xl font-bold text-white">让创意成为可见的世界</h2><p class="mt-5 max-w-md leading-8 text-slate-400">[联系文案占位] 欢迎项目合作、岗位邀约和作品交流。请通过以下渠道联系我。</p><div class="mt-8 space-y-4 text-sm"><a class="block text-slate-300 hover:text-sky-400" href="mailto:yourname@example.com">邮箱：yourname@example.com</a><a class="block text-slate-300 hover:text-sky-400" href="[ArtStation链接]">ArtStation：@yourname ↗</a><a class="block text-slate-300 hover:text-sky-400" href="[B站链接]">B站：@你的昵称 ↗</a><a class="block text-slate-300 hover:text-sky-400" href="[站酷链接]">站酷：@你的昵称 ↗</a></div></div>
+      <form class="glass rounded-2xl p-6 sm:p-8" onsubmit="event.preventDefault(); alert('感谢留言！此表单为静态展示，请替换为你的实际联系渠道。');"><label class="text-sm text-slate-300">姓名<input required class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950/80 px-4 py-3 outline-none transition focus:border-sky-500" placeholder="如何称呼您" /></label><label class="mt-5 block text-sm text-slate-300">邮箱<input required type="email" class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950/80 px-4 py-3 outline-none transition focus:border-sky-500" placeholder="name@example.com" /></label><label class="mt-5 block text-sm text-slate-300">留言<textarea required rows="4" class="mt-2 w-full resize-none rounded-lg border border-slate-700 bg-slate-950/80 px-4 py-3 outline-none transition focus:border-sky-500" placeholder="请输入您的合作需求"></textarea></label><button class="mt-6 w-full rounded-lg bg-sky-500 py-3 text-sm font-semibold transition hover:bg-sky-400">发送留言</button></form>
+    </div></section>
+  </main>
+  <footer class="border-t border-slate-800 px-5 py-8 text-center text-xs text-slate-500">© 2026 [你的姓名]. All rights reserved. <span class="mx-2 text-slate-700">|</span> <a href="#" class="hover:text-sky-400">ArtStation</a> · <a href="#" class="hover:text-sky-400">Bilibili</a></footer>
+
+  <!-- 作品详情模态框 -->
+  <div id="modal" class="invisible fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 opacity-0" role="dialog" aria-modal="true"><div class="modal-panel glass relative max-h-[92vh] w-full max-w-5xl overflow-y-auto rounded-2xl"><button id="closeModal" class="absolute right-4 top-4 z-10 rounded-full bg-black/60 p-2 text-slate-200 hover:text-sky-400" aria-label="关闭">✕</button><div id="modalContent"></div></div></div>
+
+  <script>
+    // ===== 可修改内容区：作品数据。封面图片请将 cover 替换为真实图片 URL 或本地路径（建议 1600×900px） =====
+    const works = [
+      ['ue5','失落观测站','UE5 地编关卡','[封面占位] 建议 1600 × 900px','以极地科研站为背景的叙事探索关卡。'],['ue5','雾港工业区','UE5 地编关卡','[封面占位] 建议 1600 × 900px','工业遗迹中的战斗与探索动线设计。'],['ue5','赤岩峡谷','UE5 地编关卡','[封面占位] 建议 1600 × 900px','开放式峡谷地形、地标与引导设计。'],['ue5','轨道终点站','UE5 地编关卡','[封面占位] 建议 1600 × 900px','模块化场景搭建与实时灯光氛围。'],
+      ['animation','风起之时','动画短片','[封面占位] 建议 1600 × 900px','角色表演与镜头节奏动画练习。'],['animation','机械心跳','动画短片','[封面占位] 建议 1600 × 900px','机械角色动作设计与情绪传达。'],['animation','雨夜来信','动画短片','[封面占位] 建议 1600 × 900px','短叙事动画中的角色表演片段。'],['animation','星尘旅人','动画短片','[封面占位] 建议 1600 × 900px','科幻角色动画与镜头预演。'],
+      ['vfx','能量裂隙','实时特效','[封面占位] 建议 1600 × 900px','Niagara 驱动的能量汇聚与破裂特效。'],['vfx','霓虹雨幕','实时特效','[封面占位] 建议 1600 × 900px','实时雨景、湿地反射和城市氛围。'],['vfx','熔岩觉醒','实时特效','[封面占位] 建议 1600 × 900px','地表裂变、火星与热浪综合效果。'],['vfx','深海脉冲','实时特效','[封面占位] 建议 1600 × 900px','流体感粒子与材质动画设计。'],
+      ['film','异星降落','影视视效','[封面占位] 建议 1600 × 900px','实拍镜头的天空替换与数字环境扩展。'],['film','时间折叠','影视视效','[封面占位] 建议 1600 × 900px','多层合成、跟踪及时间扭曲效果。'],['film','城市苏醒','影视视效','[封面占位] 建议 1600 × 900px','数字城市延展与晨雾氛围合成。'],['film','信号遗迹','影视视效','[封面占位] 建议 1600 × 900px','废墟场景清理、CG 元素整合。']
+    ].map((w,i)=>({id:i,...{category:w[0],title:w[1],type:w[2],cover:w[3],desc:w[4]},software:w[0]==='ue5'?'UE5 · Maya · Substance':'Maya · Houdini · Nuke',role:'[替换为你的职责] 设计、制作与最终交付',period:'[替换周期] 2025.03 — 2025.06'}));
+    const categories={all:'全部',ue5:'UE5地编关卡',animation:'动画短片',vfx:'实时特效',film:'影视视效'}; let active='all';
+    const placeholder=(text,large=false)=>`<div class="${large?'h-[30vh] sm:h-[48vh]':'h-52'} flex items-center justify-center bg-[linear-gradient(135deg,#172033,#0b1220)] text-center text-xs leading-6 text-slate-400"><span>${text}<br/><em class="not-italic text-sky-400/70">替换为真实作品画面</em></span></div>`;
+    function renderTabs(){document.getElementById('tabs').innerHTML=Object.entries(categories).map(([k,v])=>`<button data-tab="${k}" class="whitespace-nowrap rounded-full border px-4 py-2 text-sm transition ${active===k?'border-sky-400 bg-sky-500/15 text-sky-300':'border-slate-700 text-slate-400 hover:border-sky-500'}">${v}</button>`).join('');}
+    function renderWorks(){const data=works.filter(w=>active==='all'||w.category===active); document.getElementById('workGrid').innerHTML=data.map(w=>`<article class="work-card reveal group cursor-pointer overflow-hidden rounded-xl border border-slate-800 bg-slate-900/60" data-id="${w.id}"><div class="relative overflow-hidden"> <div class="cover">${placeholder(w.cover)}</div><div class="card-hover absolute inset-0 flex items-end p-5"><span class="rounded-md border border-sky-400/50 bg-sky-500/15 px-3 py-2 text-xs text-sky-200">查看详情 →</span></div></div><div class="p-5"><span class="text-xs text-sky-400">${w.type}</span><h3 class="mt-2 font-semibold text-white">${w.title}</h3><p class="mt-2 text-sm leading-6 text-slate-500">${w.desc}</p></div></article>`).join(''); observeReveals();}
+    document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;active=b.dataset.tab;renderTabs();renderWorks();};
+    document.getElementById('workGrid').onclick=e=>{const card=e.target.closest('[data-id]');if(card)openModal(works[card.dataset.id]);};
+    function openModal(w){document.getElementById('modalContent').innerHTML=`${placeholder(w.cover,true)}<div class="p-6 sm:p-9"><span class="text-sm text-sky-400">${w.type}</span><h3 class="mt-2 text-3xl font-bold text-white">${w.title}</h3><p class="mt-5 leading-8 text-slate-400">${w.desc} [完整项目介绍占位] 请在 JavaScript 的作品数据中补充项目背景、创作目标、技术难点与最终成果。</p><div class="mt-7 grid gap-4 text-sm sm:grid-cols-3"><div class="rounded-lg bg-slate-950/70 p-4"><b class="block text-slate-500">使用软件</b><span class="mt-2 block text-slate-200">${w.software}</span></div><div class="rounded-lg bg-slate-950/70 p-4"><b class="block text-slate-500">项目职责</b><span class="mt-2 block text-slate-200">${w.role}</span></div><div class="rounded-lg bg-slate-950/70 p-4"><b class="block text-slate-500">制作周期</b><span class="mt-2 block text-slate-200">${w.period}</span></div></div></div>`;document.getElementById('modal').classList.add('active');document.body.classList.add('modal-open');}
+    function closeModal(){document.getElementById('modal').classList.remove('active');document.body.classList.remove('modal-open');} document.getElementById('closeModal').onclick=closeModal;document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal();};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+    // ===== 以下技能与经历文字也可直接替换 =====
+    const focus=['UE5地编','关卡美术','动画制作','实时VFX','影视合成']; document.getElementById('focusTags').innerHTML=focus.map(x=>`<span class="rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1.5 text-xs text-sky-200">${x}</span>`).join('');
+    const software=[['UE5',92],['Maya',88],['Houdini',78],['Substance Painter / Designer',85],['Nuke',80],['After Effects',86],['Photoshop',90],['SpeedTree',76]];document.getElementById('software').innerHTML=software.map(([n,p])=>`<div><div class="mb-2 flex justify-between text-sm"><span>${n}</span><span class="text-sky-400">${p}%</span></div><div class="progress h-1.5 overflow-hidden rounded-full bg-slate-800"><span class="block h-full rounded-full bg-gradient-to-r from-sky-600 to-cyan-300" style="--progress:${p}%"></span></div></div>`).join('');
+    document.getElementById('abilityTags').innerHTML=['关卡搭建','光照渲染','材质制作','角色动画','特效解算','影视合成','镜头语言','场景优化'].map(x=>`<span class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-300 transition hover:border-sky-500 hover:text-sky-300">${x}</span>`).join('');
+    const exp=[['2024 — 至今','[公司 / 项目名称 01]','UE5 地编 / 关卡设计师','[核心工作内容占位] 负责关卡灰盒、场景搭建、视觉引导、灯光氛围及性能优化。'],['2022 — 2024','[公司 / 项目名称 02]','实时特效艺术家','[核心工作内容占位] 负责战斗、环境及 UI 特效的设计制作与引擎落地。'],['2020 — 2022','[公司 / 项目名称 03]','动画 / 影视视效设计师','[核心工作内容占位] 负责角色动画、镜头预演和影视后期合成工作。']];document.getElementById('timeline').innerHTML=exp.map(x=>`<article class="relative mb-10 last:mb-0"><i class="absolute -left-[35px] top-1 h-4 w-4 rounded-full border-4 border-[#080b12] bg-sky-400"></i><p class="text-sm text-sky-400">${x[0]}</p><h3 class="mt-2 text-xl font-semibold text-white">${x[1]}</h3><p class="mt-1 text-sm text-slate-400">${x[2]}</p><p class="mt-3 max-w-2xl text-sm leading-7 text-slate-500">${x[3]}</p></article>`).join('');
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.12}); function observeReveals(){document.querySelectorAll('.reveal:not(.visible),.progress:not(.visible)').forEach(x=>observer.observe(x));} observeReveals();renderTabs();renderWorks();
+    const nav=document.getElementById('navbar');window.addEventListener('scroll',()=>nav.classList.toggle('nav-solid',scrollY>20)); const btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');btn.onclick=()=>{const open=menu.classList.toggle('max-h-80');menu.classList.toggle('opacity-100');menu.classList.toggle('opacity-0',!open);btn.setAttribute('aria-expanded',open);};menu.querySelectorAll('a').forEach(a=>a.onclick=()=>btn.click());
+  </script>
+</body>
+</html>
